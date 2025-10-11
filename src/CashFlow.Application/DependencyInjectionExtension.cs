@@ -1,9 +1,9 @@
-﻿
 using CashFlow.Application.AutoMapper;
 using CashFlow.Application.UseCases.Expanses.Delete;
 using CashFlow.Application.UseCases.Expanses.GetAll;
 using CashFlow.Application.UseCases.Expanses.GetById;
 using CashFlow.Application.UseCases.Expanses.Register;
+using CashFlow.Application.UseCases.Expanses.Reports.Excel;
 using CashFlow.Application.UseCases.Expanses.Update;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -32,5 +32,7 @@ public static class DependencyInjectionExtension
         services.AddScoped<IGetExpenseByIdUseCase, GetExpenseByIdUseCase>();
         services.AddScoped<IDeleteExpenseUseCase, DeleteExpenseUseCase>();
         services.AddScoped<IUpdateExpenseUseCase, UpdateExpenseUseCase>();
+        services.AddScoped<IGenerateExpensesReportExcelUseCase, GenerateExpensesReportExcelUseCase>();
+        services.AddScoped<IGenerateExpensesReportPdfUseCase, GenerateExpensesReportPdfUseCase>();
     }
 }
